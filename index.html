@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西田先生 ヒアリング資料 v2｜大分中村病院 婦人科広報戦略</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal-50:#E1F5EE; --teal-100:#9FE1CB; --teal-600:#0F6E56; --teal-800:#085041;
+    --purple-50:#EEEDFE; --purple-200:#AFA9EC; --purple-600:#534AB7; --purple-800:#3C3489; --purple-900:#26215C;
+    --coral-50:#FAECE7; --coral-600:#993C1D; --coral-800:#712B13;
+    --amber-50:#FAEEDA; --amber-600:#854F0B; --amber-700:#BA7517; --amber-900:#412402;
+    --green-50:#EAF3DE; --green-600:#3B6D11;
+    --red-50:#FCEBEB; --red-600:#A32D2D;
+    --gray-50:#F1EFE8; --gray-100:#D3D1C7; --gray-400:#888780; --gray-600:#5F5E5A; --gray-900:#2C2C2A;
+    --bg:#FAFAF8; --surface:#FFFFFF; --border:rgba(44,44,42,.12); --border-md:rgba(44,44,42,.2);
+  }
+  body { font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDGothic",Arial,sans-serif; background:var(--bg); color:var(--gray-900); font-size:13px; line-height:1.7; padding:32px 24px; max-width:960px; margin:0 auto; }
+
+  .doc-header { margin-bottom:20px; border-bottom:1px solid var(--border-md); padding-bottom:14px; display:flex; justify-content:space-between; align-items:flex-end; }
+  .doc-title { font-size:22px; font-weight:600; color:var(--gray-900); }
+  .doc-sub { font-size:12px; color:var(--gray-400); margin-top:2px; }
+  .doc-version { font-size:11px; font-weight:600; background:var(--purple-50); color:var(--purple-600); border-radius:4px; padding:3px 10px; }
+
+  .concept { border:1.5px solid var(--border-md); border-radius:12px; padding:14px 20px; margin-bottom:16px; text-align:center; background:var(--surface); }
+  .concept-title { font-size:18px; font-weight:600; color:var(--gray-900); margin-bottom:4px; }
+  .concept-sub { font-size:11px; color:var(--gray-600); margin-bottom:8px; }
+  .domain-tags { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; align-items:center; }
+  .dtag { border-radius:4px; padding:3px 12px; font-size:11px; font-weight:600; }
+
+  .sec { font-size:10px; font-weight:600; color:var(--gray-400); letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--border); }
+
+  /* Updated badge */
+  .update-badge { display:inline-block; background:#FCEBEB; color:#A32D2D; border-radius:3px; padding:1px 7px; font-size:9px; font-weight:600; margin-left:8px; vertical-align:middle; }
+
+  .summary-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:14px; }
+  .sb { background:var(--gray-50); border-radius:8px; padding:10px 12px; border:0.5px solid var(--border); }
+  .sb-label { font-size:10px; font-weight:600; color:var(--gray-400); margin-bottom:4px; }
+  .sb-text { font-size:12px; color:var(--gray-600); line-height:1.6; }
+  .sb-text strong { color:var(--gray-900); }
+
+  table.t { width:100%; border-collapse:collapse; margin-bottom:14px; font-size:12px; }
+  table.t td { padding:8px 10px; border-bottom:0.5px solid var(--border); vertical-align:top; color:var(--gray-600); line-height:1.6; }
+  table.t td.k { font-weight:600; color:var(--gray-900); width:130px; white-space:nowrap; background:var(--gray-50); }
+  table.t td strong { color:var(--gray-900); font-weight:600; }
+  table.t tr.hl td { background:#F4FCF8; }
+  table.t tr.hl td.k { color:var(--teal-800); }
+  table.t tr.deleted td { opacity:.4; text-decoration:line-through; }
+  table.t tr.deleted td.k { text-decoration:line-through; }
+
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px; }
+  .persona { border-radius:8px; padding:10px 12px; border:1px solid var(--border); }
+  .pname { font-size:11px; font-weight:600; margin-bottom:6px; padding-bottom:5px; border-bottom:0.5px solid var(--border); line-height:1.5; }
+  .pbadge { display:inline-block; border-radius:3px; padding:1px 6px; font-size:9px; font-weight:600; margin-top:3px; }
+  .prow { display:flex; justify-content:space-between; font-size:10px; padding:3px 0; border-bottom:0.5px solid var(--border); line-height:1.5; }
+  .prow:last-child { border-bottom:none; }
+  .pk { color:var(--gray-400); }
+  .pv { color:var(--gray-900); font-weight:600; text-align:right; }
+  .persona-deleted { opacity:.35; position:relative; }
+  .persona-deleted::after { content:"除外"; position:absolute; top:8px; right:8px; background:#A32D2D; color:#fff; font-size:9px; font-weight:600; border-radius:3px; padding:1px 6px; }
+
+  .note-box { background:var(--gray-50); border:0.5px solid var(--border); border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:12px; color:var(--gray-600); line-height:1.7; }
+  .note-box strong { color:var(--gray-900); }
+  .finding-box { border-left:3px solid #BA7517; background:var(--amber-50); border-radius:0 8px 8px 0; padding:10px 14px; margin-bottom:10px; font-size:12px; color:var(--amber-900); line-height:1.7; }
+  .finding-box strong { color:#633806; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+  .vs-cell { border-radius:8px; padding:10px 12px; border:0.5px solid var(--border); background:var(--gray-50); }
+  .vs-head { font-size:12px; font-weight:600; color:var(--gray-900); margin-bottom:6px; padding-bottom:5px; border-bottom:0.5px solid var(--border); }
+  .vs-item { font-size:12px; color:var(--gray-600); padding:2px 0; line-height:1.6; }
+
+  .phase-row { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px; }
+  .ph { border-radius:8px; padding:8px 10px; border:0.5px solid var(--border); background:var(--gray-50); }
+  .ph-t { font-size:10px; font-weight:600; color:var(--gray-900); margin-bottom:5px; padding-bottom:4px; border-bottom:0.5px solid var(--border); }
+  .ph-i { font-size:10px; color:var(--gray-600); padding:2px 0; line-height:1.5; }
+  .ph-i.tl { color:var(--teal-600); font-weight:600; }
+  .ph-i.pu { color:var(--purple-600); font-weight:600; }
+  .ph-i.am { color:var(--amber-600); font-weight:600; }
+  .ph-now { border-color:#BA7517; background:var(--amber-50); }
+  .ph-now .ph-t { color:var(--amber-900); border-color:#FAC775; }
+
+  .concern { border-radius:8px; background:var(--coral-50); border:0.5px solid #F0997B; padding:10px 12px; margin-bottom:14px; }
+  .crow { display:flex; gap:8px; font-size:12px; padding:4px 0; border-bottom:0.5px solid rgba(240,153,123,.3); line-height:1.6; }
+  .crow:last-child { border-bottom:none; }
+  .ck { color:var(--coral-800); font-weight:600; flex-shrink:0; width:110px; }
+  .cv { color:var(--coral-600); }
+
+  .q-box { border-radius:8px; border:0.5px solid var(--border); padding:12px 14px; margin-bottom:14px; background:var(--surface); }
+  .q-main { font-size:14px; font-weight:600; color:var(--gray-900); margin-bottom:10px; line-height:1.6; padding-bottom:8px; border-bottom:0.5px solid var(--border); }
+  .q-row { display:flex; gap:8px; font-size:12px; padding:5px 0; border-bottom:0.5px solid var(--border); line-height:1.6; }
+  .q-row:last-child { border-bottom:none; }
+  .qnum { font-weight:600; color:var(--purple-600); flex-shrink:0; width:24px; }
+  .qtext { color:var(--gray-600); }
+
+  .insight { border-left:3px solid var(--purple-600); background:var(--purple-50); border-radius:0 8px 8px 0; padding:10px 14px; font-size:12px; color:var(--purple-800); line-height:1.7; margin-bottom:14px; }
+  .insight strong { color:var(--purple-900); }
+
+  /* Numbers */
+  .kpi-block { border-radius:8px; padding:12px; border:0.5px solid; }
+  .kpi-val { font-size:22px; font-weight:600; }
+  .kpi-label { font-size:11px; font-weight:600; margin-top:5px; }
+  .kpi-sub { font-size:10px; margin-top:2px; line-height:1.5; }
+  .ebadge { display:inline-block; border-radius:3px; padding:1px 7px; font-size:10px; font-weight:600; margin-right:6px; }
+
+  /* Flow */
+  .flow-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:6px; }
+  .rl { font-size:11px; font-weight:600; text-align:center; padding:4px 0; border-bottom:1.5px dashed; margin-bottom:8px; }
+  .rl-teal { color:var(--teal-600); border-color:var(--teal-600); }
+  .rl-purple { color:var(--purple-600); border-color:var(--purple-600); }
+  .box { border-radius:8px; padding:10px 14px; text-align:center; width:100%; margin-bottom:4px; }
+  .bt { font-size:12px; font-weight:600; }
+  .bs { font-size:10px; margin-top:2px; }
+  .b-teal   { background:var(--teal-50);   border:1px solid var(--teal-600); }
+  .b-teal .bt { color:var(--teal-800); } .b-teal .bs { color:var(--teal-600); }
+  .b-purple { background:var(--purple-50); border:1px solid var(--purple-600); }
+  .b-purple .bt { color:var(--purple-900); } .b-purple .bs { color:var(--purple-600); }
+  .b-amber  { background:var(--amber-50);  border:2px solid var(--amber-700); }
+  .b-amber .bt { font-size:13px; color:var(--amber-900); } .b-amber .bs { color:var(--amber-600); }
+  .b-gray   { background:var(--gray-50);   border:1px solid var(--border-md); }
+  .b-gray .bt { color:var(--gray-900); } .b-gray .bs { color:var(--gray-600); }
+  .b-green  { background:var(--green-50);  border:1px solid var(--green-600); }
+  .b-green .bt { font-size:11px; color:#27500A; } .b-green .bs { color:var(--green-600); }
+  .arr { text-align:center; font-size:18px; color:var(--gray-400); line-height:1.4; margin:2px 0; }
+  .center-col { max-width:360px; margin:0 auto; }
+  .split-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px; }
+  .treat-box { border-radius:6px; padding:7px 10px; margin-top:6px; font-size:10px; }
+  .treat-box strong { display:block; margin-bottom:3px; font-size:11px; }
+  .tb-teal  { background:#F4FCF8; border:0.5px solid var(--teal-600);  color:var(--teal-800); }
+  .tb-amber { background:var(--amber-50); border:0.5px solid var(--amber-700); color:var(--amber-900); }
+  .ptags { display:flex; gap:4px; justify-content:center; margin-top:5px; flex-wrap:wrap; }
+  .pt { display:inline-block; border-radius:3px; padding:1px 6px; font-size:9px; font-weight:600; }
+  .fn { font-size:10px; text-align:center; margin-top:4px; color:var(--teal-600); }
+  .flow-legend { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; padding-top:10px; border-top:0.5px solid var(--border); }
+  .leg { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--gray-600); }
+  .ld { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+
+  /* Competitive matrix */
+  table.mx { width:100%; border-collapse:collapse; margin-bottom:10px; font-size:11px; }
+  table.mx th { background:var(--gray-50); padding:7px 9px; text-align:left; font-weight:600; color:var(--gray-600); border-bottom:0.5px solid var(--border-md); font-size:10px; white-space:nowrap; }
+  table.mx td { padding:7px 9px; border-bottom:0.5px solid var(--border); vertical-align:top; color:var(--gray-600); line-height:1.5; }
+  table.mx td.ph { font-weight:600; color:var(--gray-900); background:var(--gray-50); width:120px; }
+  table.mx tr.sec-row td { background:var(--gray-50); color:var(--gray-400); font-size:10px; padding:4px 9px; }
+  table.mx tr.hl-row td { background:#F4FCF8; }
+  table.mx tr.hl-row td.ph { color:var(--teal-800); }
+  .pill { display:inline-block; border-radius:3px; padding:2px 7px; font-size:10px; font-weight:600; white-space:nowrap; }
+  .pg { background:var(--teal-50);   color:var(--teal-800); }
+  .pa { background:var(--amber-50);  color:var(--amber-600); }
+  .pr { background:var(--red-50);    color:var(--red-600); }
+  .pp { background:var(--purple-50); color:var(--purple-800); }
+  .py { background:var(--gray-50);   color:var(--gray-400); border:0.5px solid var(--border-md); }
+  .sn { font-size:10px; color:var(--gray-400); margin-top:3px; }
+
+  /* Scatter */
+  .scatter-wrap { position:relative; display:grid; grid-template-columns:32px 1fr; grid-template-rows:1fr 36px; height:420px; margin-bottom:14px; }
+  .sy-axis { display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:8px 0; }
+  .sy-t,.sy-b { font-size:11px; font-weight:600; color:var(--gray-400); }
+  .sy-line { flex:1; width:1px; background:var(--border-md); margin:6px 0; position:relative; }
+  .sy-line::before { content:"専門性"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-90deg); font-size:10px; color:var(--gray-400); background:var(--bg); padding:0 4px; white-space:nowrap; }
+  .sx-axis { display:flex; justify-content:space-between; align-items:center; padding:0 8px; }
+  .sx-l,.sx-r { font-size:11px; font-weight:600; color:var(--gray-400); }
+  .sx-line { flex:1; height:1px; background:var(--border-md); margin:0 6px; position:relative; }
+  .sx-line::before { content:"収益性"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:10px; color:var(--gray-400); background:var(--bg); padding:0 4px; }
+  .plot { position:relative; border:0.5px solid var(--border-md); border-radius:8px; overflow:hidden; background:var(--surface); }
+  .ql { position:absolute; font-size:10px; font-weight:500; pointer-events:none; padding:6px 8px; opacity:.4; }
+  .chip { position:absolute; transform:translate(-50%,-50%); border-radius:8px; padding:8px 12px; text-align:center; }
+  .chip-t { font-weight:600; white-space:nowrap; }
+  .chip-s { margin-top:2px; white-space:nowrap; }
+  .chip-tag { display:inline-block; font-size:9px; font-weight:600; border-radius:2px; padding:1px 6px; margin-top:4px; }
+  .cn-s { background:var(--teal-800); border:2px solid var(--teal-800); z-index:20; }
+  .cn-s .chip-t { font-size:14px; color:var(--teal-50); }
+  .cn-s .chip-s { font-size:11px; color:var(--teal-100); }
+  .ctag-s { background:var(--teal-600); color:var(--teal-50); }
+  .cn-u { background:var(--teal-50); border:2.5px dashed var(--teal-600); z-index:19; }
+  .cn-u .chip-t { font-size:13px; color:var(--teal-800); }
+  .cn-u .chip-s { font-size:10px; color:var(--teal-600); }
+  .ctag-u { background:var(--teal-100); color:var(--teal-800); }
+  .cn-inf { background:var(--purple-50); border:2.5px dashed var(--purple-600); z-index:19; }
+  .cn-inf .chip-t { font-size:13px; color:var(--purple-900); }
+  .cn-inf .chip-s { font-size:10px; color:var(--purple-600); }
+  .ctag-inf { background:var(--purple-200); color:var(--purple-900); }
+  .cn-o { background:var(--gray-50); border:1px solid var(--border-md); z-index:5; }
+  .cn-o .chip-t { font-size:11px; color:var(--gray-900); }
+  .cn-o .chip-s { font-size:10px; color:var(--gray-600); }
+  .ctag-o { background:var(--surface); color:var(--gray-400); border:0.5px solid var(--border-md); }
+  .scatter-legend { display:flex; gap:12px; flex-wrap:wrap; margin-top:4px; }
+
+  .page-break { margin:28px 0; border:none; border-top:1.5px solid var(--border-md); }
+  .mtitle { font-size:14px; font-weight:600; color:var(--gray-900); margin:0 0 10px; }
+
+@media print {
+  @page { size: A4; margin: 15mm 12mm; }
+  body { background: #fff !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* hr.page-break を非表示にし、直後の要素で改ページ */
+  hr.page-break { display: none !important; }
+  hr.page-break + * { page-break-before: always !important; break-before: page !important; }
+
+  /* カード・ブロック内で途中切れさせない */
+  .concept, .sb, .persona, .kpi-block, .vs-cell,
+  .note-box, .finding-box, .insight, .q-box,
+  .ph, .concern, .box, .treat-box,
+  .scatter-wrap, .flow-grid { page-break-inside: avoid; break-inside: avoid; }
+
+  /* セクションヘッダーは次の要素と切り離さない */
+  .sec, .mtitle { page-break-after: avoid; break-after: avoid; }
+
+  /* テーブル行で途中切れさせない */
+  table.t tr, table.mx tr { page-break-inside: avoid; break-inside: avoid; }
+
+  /* グリッド全体が途中で割れるのを防ぐ */
+  .summary-grid, .three-col, .two-col, .phase-row { page-break-inside: avoid; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div>
+    <div class="doc-title">西田先生 ヒアリング資料</div>
+    <div class="doc-sub">大分中村病院｜婦人科・不妊治療 広報戦略</div>
+  </div>
+  <div class="doc-version">v2　ヒアリング後 更新版</div>
+</div>
+
+<!-- CONCEPT -->
+<div class="concept">
+  <div class="concept-title">「大分で女性の身体を、ずっと診る病院」</div>
+  <div class="concept-sub">都市型コンパクトなまちなか病院として、女性の身体の継続ケアを担う</div>
+  <div class="domain-tags">
+    <span class="dtag" style="background:#E1F5EE;color:#085041">ウロギネ（B）</span>
+    <span style="color:var(--gray-400);font-size:13px">×</span>
+    <span class="dtag" style="background:#FAEEDA;color:#854F0B">不妊治療（D）</span>
+    <span style="color:var(--gray-400);font-size:13px">の2領域が優先</span>
+  </div>
+</div>
+
+<!-- OVERVIEW + SUMMARY merged -->
+<div class="sec">現状理解と今回の方針</div>
+
+<!-- 2優先領域カード -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+
+  <!-- ウロギネ B -->
+  <div style="border:1.5px solid #1D9E75;border-radius:10px;overflow:hidden">
+    <div style="background:#0F6E56;color:#E1F5EE;padding:9px 14px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;color:#9FE1CB;margin-bottom:1px">ペルソナ B　更年期</div>
+        <div style="font-size:14px;font-weight:600">ウロギネ　</div>
+      </div>
+      <span style="background:#E1F5EE;color:#085041;border-radius:5px;padding:3px 11px;font-size:11px;font-weight:600">Google広告</span>
+    </div>
+    <div style="padding:12px 14px;background:#F4FCF8">
+      <div style="display:grid;grid-template-columns:5em 1fr;gap:5px 8px;font-size:12px;color:var(--gray-600);margin-bottom:10px">
+        <span style="color:#0F6E56;font-weight:600">ターゲット</span><span>50〜70代 更年期女性</span>
+        <span style="color:#0F6E56;font-weight:600">主訴</span><span>頻尿・骨盤臓器脱・尿もれ</span>
+        <span style="color:#0F6E56;font-weight:600">当院の強み</span><span><strong style="color:#085041">手術は大分市で当院のみ</strong><br>リハビリ → ペッサリー → 手術まで一院完結</span>
+        <span style="color:#0F6E56;font-weight:600">現状</span><span>HPへの問い合わせ既に発生。顕在需要を確認済み</span>
+      </div>
+      <div style="background:#E1F5EE;border-radius:6px;padding:7px 11px;font-size:11px;color:#085041;line-height:1.6">
+        <strong>Google広告を選定</strong>：「尿もれ 治療」等で能動的に検索する顕在層を直接獲得
+      </div>
+    </div>
+  </div>
+
+  <!-- 不妊治療 D -->
+  <div style="border:1.5px solid #BA7517;border-radius:10px;overflow:hidden">
+    <div style="background:#854F0B;color:#FAEEDA;padding:9px 14px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;color:#FAC775;margin-bottom:1px">ペルソナ D　不妊・妊活</div>
+        <div style="font-size:14px;font-weight:600">一般不妊治療　</div>
+      </div>
+      <span style="background:#FAEEDA;color:#854F0B;border-radius:5px;padding:3px 11px;font-size:11px;font-weight:600">SNS（12月〜）</span>
+    </div>
+    <div style="padding:12px 14px;background:#FEFAF3">
+      <div style="display:grid;grid-template-columns:5em 1fr;gap:5px 8px;font-size:12px;color:var(--gray-600);margin-bottom:10px">
+        <span style="color:#854F0B;font-weight:600">ターゲット</span><span>20〜40代 妊活・不妊検査希望</span>
+        <span style="color:#854F0B;font-weight:600">開始</span><span><strong style="color:#633806">2027年1月〜（12月から広報開始）</strong></span>
+        <span style="color:#854F0B;font-weight:600">当院の強み</span><span>卵管鏡・子宮鏡・MRI・手術まで<br><strong style="color:#633806">他院より広い範囲で院内対応</strong>（体外受精以外フル対応）</span>
+        <span style="color:#854F0B;font-weight:600">競合</span><span>セントルカ・大川は体外受精・一般不妊に対応済み</span>
+      </div>
+      <div style="background:#FAEEDA;border-radius:6px;padding:7px 11px;font-size:11px;color:#633806;line-height:1.6">
+        <strong>Instagramを選定</strong>：20代78%・30代70.5%・40代67%の利用率。潜在層への認知獲得に最適（詳細は下記③参照）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 現状・背景（重複を除いた背景情報） -->
+<table class="t">
+  <tr><td class="k">手術の立ち位置</td><td>子宮鏡・腹腔鏡手術において<strong>大分唯一の専門拠点</strong>。競合なし</td></tr>
+  <tr><td class="k">紹介構造</td><td>紹介元：<strong>府内レディース・大川 ＞ 曽根崎 ＞ セントルカ</strong>の順。<strong>ペルソナCに該当する婦人科疾患</strong>（内膜症・筋腫等）が紹介の主体。クリニックは2〜3回診て手術適応と判断したら当院へ紹介、術後は紹介元に戻す。SNSによる直接来院増加を狙いつつも、<strong>入院・手術が収益の核</strong>という構造がある。</td></tr>
+  <tr class="hl"><td class="k">病院方針との接続</td><td>婦人科・不妊治療・ウロギネはいずれも<strong>女性の身体を継続的に診る</strong>領域。「<strong>リハビリの充実</strong>」（骨盤底リハビリ）と「<strong>都市型まちなか病院</strong>」（幅広い女性ケアを一院で担う）という病院コンセプトと自然に重なる。</td></tr>
+</table>
+
+<!-- PERSONAS -->
+<div class="sec">ペルソナ整理（ヒアリング後 確定版）</div>
+
+<div class="finding-box">
+  <strong>ヒアリング後の確定方針：</strong>優先ペルソナは<strong>B（ウロギネ更年期・Google広告）とD（不妊治療・SNS12月〜）</strong>の2つ。A・Cは今回の広報対象外とする。
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px">
+
+  <!-- A グレーアウト -->
+  <div class="persona" style="border-color:#C8C6C0;background:#F3F2EF;opacity:.4">
+    <div class="pname" style="color:#9E9C96;border-color:#C8C6C0">A　産前産後・ウロギネ<div class="pbadge" style="background:#E0DED8;color:#7A7872">広報対象外</div></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">年齢</span><span style="color:#9E9C96;font-size:10px;font-weight:600">20〜40代</span></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">主訴</span><span style="color:#9E9C96;font-size:10px;font-weight:600">産前産後の尿もれ・骨盤底</span></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">治療</span><span style="color:#9E9C96;font-size:10px;font-weight:600">骨盤底リハビリ</span></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">手術</span><span style="color:#9E9C96;font-size:10px;font-weight:600">まれ（重度のみ）</span></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">競合</span><span style="color:#9E9C96;font-size:10px;font-weight:600">なし</span></div>
+    <div class="prow" style="border-bottom:none"><span style="color:#AEACA6;font-size:10px">備考</span><span style="color:#9E9C96;font-size:10px;font-weight:600">分娩施設がメイン</span></div>
+  </div>
+
+  <!-- B 優先 -->
+  <div class="persona" style="border-color:#1D9E75;background:#F4FCF8;border-width:1.5px">
+    <div class="pname" style="color:#085041;border-color:#9FE1CB">B　更年期・ウロギネ　★優先<div class="pbadge" style="background:#E1F5EE;color:#085041">Google広告</div></div>
+    <div class="prow"><span class="pk">年齢</span><span class="pv">50〜70代</span></div>
+    <div class="prow"><span class="pk">主訴</span><span class="pv">頻尿・骨盤臓器脱</span></div>
+    <div class="prow"><span class="pk">治療</span><span class="pv">リハビリ・ペッサリー</span></div>
+    <div class="prow"><span class="pk">手術</span><span class="pv">一部（重度・保存無効）</span></div>
+    <div class="prow"><span class="pk">競合</span><span class="pv" style="color:#085041">手術は大分市で当院のみ</span></div>
+    <div class="prow" style="border-bottom:none"><span class="pk">現状</span><span class="pv" style="color:#085041">HP問い合わせ既にあり</span></div>
+  </div>
+
+  <!-- C グレーアウト -->
+  <div class="persona" style="border-color:#C8C6C0;background:#F3F2EF;opacity:.4">
+    <div class="pname" style="color:#9E9C96;border-color:#C8C6C0">C　婦人科疾患<div class="pbadge" style="background:#E0DED8;color:#7A7872">広報対象外</div></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">年齢</span><span style="color:#9E9C96;font-size:10px;font-weight:600">20〜44歳</span></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">主訴</span><span style="color:#9E9C96;font-size:10px;font-weight:600">月経不順・内膜症</span></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">治療</span><span style="color:#9E9C96;font-size:10px;font-weight:600">ホルモン療法・経過観察</span></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">手術</span><span style="color:#9E9C96;font-size:10px;font-weight:600">一定数（内膜症・筋腫）</span></div>
+    <div class="prow"><span style="color:#AEACA6;font-size:10px">競合</span><span style="color:#9E9C96;font-size:10px;font-weight:600">府内・大川等（紹介元）</span></div>
+    <div class="prow" style="border-bottom:none"><span style="color:#AEACA6;font-size:10px">備考</span><span style="color:#9E9C96;font-size:10px;font-weight:600">現状の紹介数が最多</span></div>
+  </div>
+
+  <!-- D 最優先 -->
+  <div class="persona" style="border-color:#BA7517;background:#FEFAF3;border-width:1.5px">
+    <div class="pname" style="color:#633806;border-color:#FAC775">D　不妊治療　★最優先<div class="pbadge" style="background:#FAEEDA;color:#854F0B">SNS（12月〜）</div></div>
+    <div class="prow"><span class="pk">年齢</span><span class="pv">20〜40代</span></div>
+    <div class="prow"><span class="pk">主訴</span><span class="pv">妊活・不妊検査</span></div>
+    <div class="prow"><span class="pk">治療</span><span class="pv">一般不妊治療（ワンストップ）</span></div>
+    <div class="prow"><span class="pk">手術</span><span class="pv" style="color:#085041">院内で即対応（強み）</span></div>
+    <div class="prow"><span class="pk">競合</span><span class="pv" style="color:#993C1D">セントルカ・大川</span></div>
+    <div class="prow" style="border-bottom:none"><span class="pk">開始</span><span class="pv" style="color:#854F0B">2027年1月〜</span></div>
+  </div>
+
+</div>
+
+<div style="border:0.5px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:14px;background:var(--surface)">
+  <div style="font-size:11px;font-weight:600;color:var(--gray-900);margin-bottom:10px">CとDの関係　― 広報対象外のCが、なぜ重要か</div>
+
+  <!-- 横フロー Step 1〜3 -->
+  <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+    <div style="background:#FEFAF3;border:1px solid #BA7517;border-radius:8px;padding:8px 12px;text-align:center;min-width:100px">
+      <div style="font-size:11px;font-weight:600;color:#633806">D 来院</div>
+      <div style="font-size:10px;color:#854F0B;margin-top:2px">不妊治療希望</div>
+    </div>
+    <div style="color:var(--gray-400);font-size:18px;flex-shrink:0">→</div>
+    <div style="background:var(--gray-50);border:0.5px solid var(--border-md);border-radius:8px;padding:8px 12px;text-align:center;min-width:100px">
+      <div style="font-size:11px;font-weight:600;color:var(--gray-900)">検査・診断</div>
+      <div style="font-size:10px;color:var(--gray-600);margin-top:2px">原因特定</div>
+    </div>
+    <div style="color:var(--gray-400);font-size:18px;flex-shrink:0">→</div>
+    <div style="background:#FAEEDA;border:1px solid #BA7517;border-radius:8px;padding:8px 12px;text-align:center;min-width:130px">
+      <div style="font-size:11px;font-weight:600;color:#633806">約50%が婦人科疾患（C）発見</div>
+      <div style="font-size:10px;color:#854F0B;margin-top:2px">内膜症・筋腫・ポリープ等</div>
+    </div>
+    <div style="color:var(--gray-400);font-size:18px;flex-shrink:0">→</div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <!-- 他院 -->
+      <div style="background:var(--red-50);border:0.5px solid var(--red-600);border-radius:6px;padding:6px 10px;display:flex;align-items:center;gap:6px">
+        <span style="background:#FCEBEB;color:#A32D2D;border-radius:3px;padding:1px 6px;font-size:10px;font-weight:600;flex-shrink:0">他院</span>
+        <span style="font-size:10px;color:var(--red-600)">手術できず → 当院へ紹介<br><span style="color:var(--gray-400)">治療中断・患者負担増</span></span>
+      </div>
+      <!-- 当院 -->
+      <div style="background:#F4FCF8;border:1px solid #1D9E75;border-radius:6px;padding:6px 10px;display:flex;align-items:center;gap:6px">
+        <span style="background:#085041;color:#E1F5EE;border-radius:3px;padding:1px 6px;font-size:10px;font-weight:600;flex-shrink:0">当院</span>
+        <span style="font-size:10px;color:#085041">院内で即手術 → 不妊治療継続<br><span style="color:#0F6E56">一院で完結・離脱なし</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="border-left:3px solid var(--purple-600);background:var(--purple-50);border-radius:0 6px 6px 0;padding:8px 12px;font-size:11px;color:var(--purple-800);line-height:1.6">
+    Cは広報ターゲットではないが、現状の紹介数は最多。<strong>D来院が増えるほど、収益の核である院内手術（C相当）の件数も増える</strong>構造。一般不妊治療開始は集患だけでなく、手術増加にも直結する。
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<div class="sec">患者規模の推計と根拠（ペルソナ別）</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+
+  <!-- B ウロギネ -->
+  <div style="border:1px solid #1D9E75;border-radius:8px;overflow:hidden">
+    <div style="background:#E1F5EE;padding:7px 12px;border-bottom:1px solid #9FE1CB;display:flex;align-items:center;gap:8px">
+      <span style="font-size:11px;font-weight:600;color:#085041">ペルソナB　ウロギネ層（更年期）</span>
+    </div>
+    <div style="padding:10px 12px;background:#F4FCF8">
+      <div style="display:flex;gap:10px;margin-bottom:8px">
+        <div style="flex:1;background:#fff;border:0.5px solid #9FE1CB;border-radius:6px;padding:8px 10px">
+          <div style="font-size:13px;font-weight:600;color:#085041">大分市 50〜70代女性</div>
+          <div style="font-size:10px;color:#0F6E56;margin-bottom:4px">ウロギネ層の母数</div>
+          <div style="font-size:14px;font-weight:600;color:#0F6E56">約7万人</div>
+        </div>
+        <div style="flex:1;background:#fff;border:0.5px solid #9FE1CB;border-radius:6px;padding:8px 10px">
+          <div style="font-size:13px;font-weight:600;color:#085041">ウロギネ 潜在層</div>
+          <div style="font-size:10px;color:#0F6E56;margin-bottom:4px">尿もれ経験率40〜50%で試算</div>
+          <div style="font-size:14px;font-weight:600;color:#0F6E56">約2.8〜3.5万人</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#0F6E56;line-height:1.6;border-top:0.5px solid #9FE1CB;padding-top:7px">
+        <span style="background:#E1F5EE;color:#085041;border-radius:3px;padding:1px 6px;font-size:10px;font-weight:600;margin-right:5px">根拠</span>大分市人口ビジョン（令和6年度版）・日本泌尿器科学会。<strong style="color:#085041">ウロギネ手術は大分で当院のみ</strong>。HP問い合わせが既に発生しており顕在需要を確認済み。
+      </div>
+    </div>
+  </div>
+
+  <!-- D 不妊治療 -->
+  <div style="border:1px solid #BA7517;border-radius:8px;overflow:hidden">
+    <div style="background:#FAEEDA;padding:7px 12px;border-bottom:1px solid #FAC775;display:flex;align-items:center;gap:8px">
+      <span style="font-size:11px;font-weight:600;color:#633806">ペルソナD　不妊治療層（最優先）</span>
+    </div>
+    <div style="padding:10px 12px;background:#FEFAF3">
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <div style="flex:1;background:#fff;border:0.5px solid #FAC775;border-radius:6px;padding:8px 10px">
+          <div style="font-size:13px;font-weight:600;color:#633806">大分市 20〜44歳女性</div>
+          <div style="font-size:10px;color:#854F0B;margin-bottom:4px">Dの母数（C含む）</div>
+          <div style="font-size:14px;font-weight:600;color:#854F0B">約4.8万人</div>
+        </div>
+        <div style="flex:1;background:#fff;border:0.5px solid #FAC775;border-radius:6px;padding:8px 10px">
+          <div style="font-size:13px;font-weight:600;color:#633806">不妊治療 検討層</div>
+          <div style="font-size:10px;color:#854F0B;margin-bottom:4px">全国平均22.7%を適用</div>
+          <div style="font-size:14px;font-weight:600;color:#854F0B">約1.1万人</div>
+        </div>
+        <div style="flex:1;background:#fff;border:0.5px dashed #FAC775;border-radius:6px;padding:8px 10px">
+          <div style="font-size:13px;font-weight:600;color:#633806">福岡への流出層</div>
+          <div style="font-size:10px;color:#854F0B;margin-bottom:4px">体外受精で福岡通院中</div>
+          <div style="font-size:14px;font-weight:600;color:#854F0B">一定数</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#854F0B;line-height:1.6;border-top:0.5px solid #FAC775;padding-top:7px">
+        <span style="background:#FAEEDA;color:#633806;border-radius:3px;padding:1px 6px;font-size:10px;font-weight:600;margin-right:5px">根拠</span>大分市人口ビジョン・国立社会保障研究所「第16回出生動向基本調査」（夫婦22.7%）。<strong style="color:#633806">D患者の約50%は婦人科疾患（手術必要）</strong>→ 他院は当院へ紹介するが、当院なら院内完結。<strong style="color:#633806">D来院増 ＝ 手術件数増</strong>に直結。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="insight" style="margin-bottom:14px">
+  <strong>数字のまとめ：</strong>ウロギネB層の潜在市場（約2.8〜3.5万人）は大きく、かつ<strong>競合なし</strong>。不妊治療D層は約1.1万人の検討層がいる。D患者の<strong>約50%は手術が必要</strong>なため、当院が一般不妊治療の入口を広げるほど、収益の核である<strong>院内手術も増える</strong>構造。
+</div>
+
+<!-- DIFFERENTIATION -->
+<div class="sec">差別化戦略（不妊治療）</div>
+
+<!-- イントロ -->
+<div style="background:var(--gray-50);border:0.5px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--gray-600);line-height:1.7">
+  一般不妊治療には<strong style="color:var(--gray-900)">グレード</strong>がある。「必要なときに院内で対応できるか」が質の差。加えて、<strong style="color:var(--gray-900)">医師の顔が見え・人柄が伝わること</strong>が安心感を生み、<strong style="color:var(--gray-900)">直接選ばれる理由</strong>になる。
+</div>
+
+<!-- 比較テーブル -->
+<div style="border:1px solid var(--border-md);border-radius:8px;overflow:hidden;margin-bottom:10px">
+  <table style="width:100%;border-collapse:collapse;font-size:11px">
+    <thead>
+      <tr>
+        <th style="background:#F1EFE8;padding:8px 12px;text-align:left;font-weight:600;color:#444441;border-bottom:0.5px solid #D3D1C7;width:36%">対応内容</th>
+        <th style="background:#F4FCF8;padding:8px 12px;text-align:center;font-weight:600;color:#085041;border-bottom:0.5px solid #9FE1CB;width:32%">一般クリニック</th>
+        <th style="background:#085041;padding:8px 12px;text-align:center;font-weight:600;color:#E1F5EE;border-bottom:0.5px solid #0F6E56;width:32%">大分中村病院（ONH）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;color:#5F5E5A">タイミング法・排卵誘発</td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;text-align:center"><span style="background:#E1F5EE;color:#085041;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 対応可</span></td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #1D9E75;text-align:center;background:#F4FCF8"><span style="background:#085041;color:#E1F5EE;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 対応可</span></td>
+      </tr>
+      <tr>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;color:#5F5E5A">人工授精（AIH）</td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;text-align:center"><span style="background:#E1F5EE;color:#085041;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 対応可</span></td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #1D9E75;text-align:center;background:#F4FCF8"><span style="background:#085041;color:#E1F5EE;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 対応可</span></td>
+      </tr>
+      <tr>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;color:#5F5E5A">精子検査</td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;text-align:center"><span style="background:#FAEEDA;color:#854F0B;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">△ 施設による</span></td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #1D9E75;text-align:center;background:#F4FCF8"><span style="background:#085041;color:#E1F5EE;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 対応可</span></td>
+      </tr>
+      <tr>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;color:#5F5E5A">子宮卵管造影（HSG）</td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;text-align:center"><span style="background:#FAEEDA;color:#854F0B;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">△ 施設による</span></td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #1D9E75;text-align:center;background:#F4FCF8"><span style="background:#085041;color:#E1F5EE;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 対応可</span></td>
+      </tr>
+      <tr>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;color:#5F5E5A">子宮鏡検査</td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;text-align:center"><span style="background:#FCEBEB;color:#A32D2D;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">✕ 非対応が多い</span></td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #1D9E75;text-align:center;background:#F4FCF8"><span style="background:#085041;color:#E1F5EE;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 対応可</span></td>
+      </tr>
+      <tr>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;color:#5F5E5A">MRI検査</td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #E8E6E0;text-align:center"><span style="background:#FCEBEB;color:#A32D2D;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">✕ 非対応が多い</span></td>
+        <td style="padding:7px 12px;border-bottom:0.5px solid #1D9E75;text-align:center;background:#F4FCF8"><span style="background:#085041;color:#E1F5EE;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 対応可</span></td>
+      </tr>
+      <tr style="background:#FEFAF3">
+        <td style="padding:8px 12px;color:#633806;font-weight:600;border-top:1.5px solid #FAC775">内膜症・筋腫が見つかった場合<br><small style="font-weight:400;color:#854F0B;font-size:10px">※不妊患者の約50%に該当</small></td>
+        <td style="padding:8px 12px;text-align:center;border-top:1.5px solid #FAC775"><span style="background:#FCEBEB;color:#A32D2D;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">✕ 他院へ紹介</span><div style="font-size:10px;color:#888780;margin-top:3px">→ 当院へ紹介される</div></td>
+        <td style="padding:8px 12px;text-align:center;background:#F4FCF8;border-top:1.5px solid #1D9E75"><span style="background:#085041;color:#E1F5EE;border-radius:3px;padding:2px 8px;font-size:10px;font-weight:600">○ 院内で手術</span><div style="font-size:10px;color:#0F6E56;margin-top:3px">→ そのまま不妊治療継続</div></td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="padding:8px 12px;background:#E1F5EE;border-top:0.5px solid #9FE1CB;font-size:11px;color:#085041;line-height:1.6">
+    <strong>患者が「全部やる」わけではない。</strong>途中で「手術が必要」とわかったときに他院に行かなくていいことが当院の価値。<strong>「一つの病院で全部診てもらえる安心感」</strong>が差別化になる。
+  </div>
+</div>
+
+<!-- 下部4項目 2×2グリッド -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+  <div style="background:var(--gray-50);border:0.5px solid var(--border);border-radius:8px;padding:10px 12px">
+    <div style="font-size:11px;font-weight:600;color:var(--gray-900);margin-bottom:5px;padding-bottom:5px;border-bottom:0.5px solid var(--border)">競合との違い</div>
+    <div style="font-size:12px;color:var(--gray-600);line-height:1.6">セントルカ・大川はともに一般不妊・体外受精に対応。ただし<strong style="color:var(--gray-900)">手術が必要な症例は当院へ紹介</strong>。当院は「検査→治療→手術」が一院で完結する点が強み。</div>
+  </div>
+  <div style="background:var(--gray-50);border:0.5px solid var(--border);border-radius:8px;padding:10px 12px">
+    <div style="font-size:11px;font-weight:600;color:var(--gray-900);margin-bottom:5px;padding-bottom:5px;border-bottom:0.5px solid var(--border)">広報上の課題</div>
+    <div style="font-size:12px;color:var(--gray-600);line-height:1.6">一般の患者にはグレードの違いがわからない。<strong style="color:var(--gray-900)">「何ができるか」を具体的に伝えるSNSコンテンツ設計</strong>が必要。</div>
+  </div>
+  <div style="background:var(--gray-50);border:0.5px solid var(--border);border-radius:8px;padding:10px 12px">
+    <div style="font-size:11px;font-weight:600;color:var(--gray-900);margin-bottom:5px;padding-bottom:5px;border-bottom:0.5px solid var(--border)">初診ハードル</div>
+    <div style="font-size:12px;color:var(--gray-600);line-height:1.6">初診料4,400円は患者にとってハードルになりうる。費用がかかるのは実質的に体外受精から。<strong style="color:var(--gray-900)">SNSで「まず相談」の心理的ハードルを下げる</strong>ことが重要。</div>
+  </div>
+  <div style="background:var(--gray-50);border:0.5px solid var(--border);border-radius:8px;padding:10px 12px">
+    <div style="font-size:11px;font-weight:600;color:var(--gray-900);margin-bottom:5px;padding-bottom:5px;border-bottom:0.5px solid var(--border)">SNSの役割</div>
+    <div style="font-size:12px;color:var(--gray-600);line-height:1.6">直接来院がメイン。大分では口コミ・SNSの影響が大きい。<strong style="color:var(--gray-900)">女性の口コミ文化を意識した共感型の発信</strong>が有効。</div>
+  </div>
+</div>
+
+<!-- IDEAL -->
+<div class="sec">理想の状態</div>
+<div class="two-col">
+  <div class="vs-cell">
+    <div class="vs-head">現状</div>
+    <div class="vs-item">・手術専門の紹介受け入れ拠点</div>
+    <div class="vs-item">・患者は術後に紹介元へ戻る</div>
+    <div class="vs-item">・一般不妊治療はまだ未開始</div>
+    <div class="vs-item">・整形外科のイメージが強い</div>
+  </div>
+  <div class="vs-cell" style="border-color:#BA7517;background:#FEFAF3">
+    <div class="vs-head" style="color:#633806">理想</div>
+    <div class="vs-item">・「大分の婦人科・不妊治療といえば当院」のブランド構築</div>
+    <div class="vs-item">・他院より広い院内対応を強みに、直接来院患者を獲得</div>
+    <div class="vs-item">・ウロギネB層をGoogle広告で継続的に集患</div>
+    <div class="vs-item">・入院・手術収益を維持しながら外来を戦略的に拡大</div>
+  </div>
+</div>
+
+<div class="phase-row">
+  <div class="ph ph-now">
+    <div class="ph-t">12月（今すぐ）</div>
+    <div class="ph-i am">不妊治療SNS開始</div>
+    <div class="ph-i am">院内対応の幅を訴求</div>
+    <div class="ph-i tl">Google広告継続（B）</div>
+    <div class="ph-i">女性医療ブランドの発信開始</div>
+  </div>
+  <div class="ph">
+    <div class="ph-t">1月〜</div>
+    <div class="ph-i am">一般不妊治療 開始</div>
+    <div class="ph-i">直接来院患者の獲得</div>
+    <div class="ph-i">SNS効果の検証・改善</div>
+    <div class="ph-i">口コミ・認知の醸成</div>
+  </div>
+  <div class="ph">
+    <div class="ph-t">〜2年</div>
+    <div class="ph-i">不妊治療実績の積み上げ</div>
+    <div class="ph-i">体外受精への移行を検討</div>
+    <div class="ph-i">紹介元との関係を維持</div>
+    <div class="ph-i">入院・手術収益の維持</div>
+  </div>
+  <div class="ph">
+    <div class="ph-t">2028年〜（予定）</div>
+    <div class="ph-i am">先進生殖医療展開</div>
+    <div class="ph-i">PGT-A 等</div>
+    <div class="ph-i">不妊治療患者を基盤に移行</div>
+    <div class="ph-i">自院での集患基盤を確立</div>
+  </div>
+</div>
+
+<!-- ACTIONS -->
+<div class="sec">検討が必要なこと</div>
+
+<!-- ① 不妊治療SNS -->
+<div style="border:1.5px solid #BA7517;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#FEFAF3">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:0.5px solid #FAC775">
+    <span style="background:#BA7517;color:#fff;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:600">① 最優先</span>
+    <span style="font-size:13px;font-weight:600;color:#633806">不妊治療SNS　12月開始</span>
+  </div>
+  <div style="font-size:12px;color:var(--gray-600);line-height:1.7;margin-bottom:10px">「一般不妊治療でここまでできる」というワンストップ体制を具体的に伝えるコンテンツ設計。患者にわかりやすい言葉で発信し、<strong style="color:var(--gray-900)">西田先生の顔と言葉が見える発信</strong>が口コミ醸成の鍵。</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">
+    <div style="background:#fff;border:0.5px solid #FAC775;border-radius:6px;padding:7px 8px;text-align:center">
+      <div style="font-size:10px;font-weight:600;color:#633806">子宮鏡検査</div>
+      <div style="font-size:10px;color:#854F0B;margin-top:2px">院内完結</div>
+    </div>
+    <div style="background:#fff;border:0.5px solid #FAC775;border-radius:6px;padding:7px 8px;text-align:center">
+      <div style="font-size:10px;font-weight:600;color:#633806">卵管検査（HSG）</div>
+      <div style="font-size:10px;color:#854F0B;margin-top:2px">院内完結</div>
+    </div>
+    <div style="background:#fff;border:0.5px solid #FAC775;border-radius:6px;padding:7px 8px;text-align:center">
+      <div style="font-size:10px;font-weight:600;color:#633806">MRI検査</div>
+      <div style="font-size:10px;color:#854F0B;margin-top:2px">院内完結</div>
+    </div>
+    <div style="background:#fff;border:0.5px solid #FAC775;border-radius:6px;padding:7px 8px;text-align:center">
+      <div style="font-size:10px;font-weight:600;color:#633806">手術対応</div>
+      <div style="font-size:10px;color:#854F0B;margin-top:2px">即対応可</div>
+    </div>
+  </div>
+  <div style="background:#FAEEDA;border-radius:6px;padding:7px 10px;font-size:11px;color:#633806;line-height:1.6"><strong>SNSの方向性：</strong>何ができるかを具体的に。医師の顔・人柄を見せることで安心感を与え、紹介ではなく直接選ばれるブランドへ。</div>
+</div>
+
+<!-- ② Google広告 -->
+<div style="border:1px solid #1D9E75;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#F4FCF8">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:0.5px solid #9FE1CB">
+    <span style="background:#085041;color:#E1F5EE;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:600">② 継続</span>
+    <span style="font-size:13px;font-weight:600;color:#085041">Google広告　ウロギネB継続</span>
+  </div>
+  <div style="font-size:12px;color:var(--gray-600);line-height:1.7;margin-bottom:10px">「尿もれ・頻尿・骨盤臓器脱」の関連検索でペルソナB（更年期）を引き続き獲得。HPへの問い合わせフォームから定型文で返信し来院につなげる既存の流れを強化。</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div style="background:#fff;border:1px solid #1D9E75;border-radius:8px;padding:10px 12px">
+      <div style="font-size:11px;font-weight:600;color:#085041;margin-bottom:6px;padding-bottom:5px;border-bottom:0.5px solid #9FE1CB">LPのメイン動線（優先）</div>
+      <div style="font-size:11px;color:#0F6E56;line-height:1.7">症状に悩む方が<strong style="color:#085041">まず受診</strong>できる動線を前面に。「一度相談してみる」の心理的ハードルを下げる訴求をメインに置く。</div>
+      <div style="margin-top:8px;text-align:center;font-size:11px;font-weight:600;color:#085041">LP　→　<span style="background:#085041;color:#E1F5EE;border-radius:4px;padding:2px 8px">外来予約・問い合わせ</span></div>
+    </div>
+    <div style="background:var(--gray-50);border:0.5px solid var(--border-md);border-radius:8px;padding:10px 12px">
+      <div style="font-size:11px;font-weight:600;color:var(--gray-600);margin-bottom:6px;padding-bottom:5px;border-bottom:0.5px solid var(--border)">体操申込（補助的手段）</div>
+      <div style="font-size:11px;color:var(--gray-600);line-height:1.7">体操は受診へのきっかけの<strong style="color:var(--gray-900)">一手段</strong>。受診をためらう層へのタッチポイントとして活用するが、メインCTAではない。</div>
+      <div style="margin-top:8px;text-align:center;font-size:11px;color:var(--gray-400)">体操申込（¥500）→ 外来予約へ誘導</div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ SNSアカウント設計 -->
+<div style="border:1px solid var(--purple-600);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface)">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid var(--purple-200)">
+    <span style="background:var(--purple-600);color:#fff;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:600">③ 方針</span>
+    <span style="font-size:13px;font-weight:600;color:var(--purple-900)">SNSアカウント設計　→　不妊治療専用アカウントを優先</span>
+  </div>
+
+  <!-- 上段：利用率 + 専用推奨 -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+
+    <!-- 左：Instagram利用率 -->
+    <div>
+      <div style="font-size:10px;font-weight:600;color:var(--purple-600);margin-bottom:6px;letter-spacing:.05em">ターゲット層のInstagram利用率</div>
+      <div style="display:flex;gap:6px">
+        <div style="flex:1;background:var(--purple-50);border:0.5px solid var(--purple-200);border-radius:6px;padding:7px 8px;text-align:center">
+          <div style="font-size:10px;color:var(--purple-600);margin-bottom:2px">20代</div>
+          <div style="font-size:17px;font-weight:600;color:var(--purple-800)">78%</div>
+        </div>
+        <div style="flex:1;background:var(--purple-50);border:0.5px solid var(--purple-200);border-radius:6px;padding:7px 8px;text-align:center">
+          <div style="font-size:10px;color:var(--purple-600);margin-bottom:2px">30代</div>
+          <div style="font-size:17px;font-weight:600;color:var(--purple-800)">70.5%</div>
+        </div>
+        <div style="flex:1;background:var(--purple-50);border:0.5px solid var(--purple-200);border-radius:6px;padding:7px 8px;text-align:center">
+          <div style="font-size:10px;color:var(--purple-600);margin-bottom:2px">40代</div>
+          <div style="font-size:17px;font-weight:600;color:var(--purple-800)">67%</div>
+        </div>
+      </div>
+      <div style="font-size:10px;color:var(--gray-400);margin-top:3px">出典：grove.tokyo 調査データ</div>
+    </div>
+
+    <!-- 右：専用 vs 全体 -->
+    <div>
+      <div style="font-size:10px;font-weight:600;color:var(--purple-600);margin-bottom:6px;letter-spacing:.05em">アカウント方針の比較</div>
+      <div style="background:var(--purple-50);border:1px solid var(--purple-600);border-radius:6px;padding:7px 10px;margin-bottom:5px">
+        <div style="font-size:11px;font-weight:600;color:var(--purple-900);margin-bottom:3px">◎ 不妊治療専用アカウント（推奨）</div>
+        <div style="font-size:10px;color:var(--purple-600);line-height:1.6">発信対象を絞れる / コンテンツ方針が明確 / 効果測定が直結</div>
+      </div>
+      <div style="background:var(--gray-50);border:0.5px solid var(--border-md);border-radius:6px;padding:7px 10px">
+        <div style="font-size:11px;font-weight:600;color:var(--gray-600);margin-bottom:3px">△ 全体ブランディングに内包</div>
+        <div style="font-size:10px;color:var(--gray-400);line-height:1.6">誰向けか曖昧 / テーマ散漫 / 他部署調整コスト高</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中段：発信コンテンツ優先順位 -->
+  <div style="margin-bottom:12px">
+    <div style="font-size:10px;font-weight:600;color:var(--purple-600);margin-bottom:7px;letter-spacing:.05em">発信コンテンツ優先順位（調査より）</div>
+    <div style="border:0.5px solid var(--purple-200);border-radius:8px;overflow:hidden">
+      <table style="width:100%;border-collapse:collapse;font-size:11px">
+        <thead>
+          <tr style="background:var(--purple-50)">
+            <th style="padding:6px 10px;text-align:left;font-weight:600;color:var(--purple-800);border-bottom:0.5px solid var(--purple-200);width:46%">カテゴリ</th>
+            <th style="padding:6px 10px;text-align:center;font-weight:600;color:var(--purple-800);border-bottom:0.5px solid var(--purple-200);width:18%">評価</th>
+            <th style="padding:6px 10px;text-align:left;font-weight:600;color:var(--purple-800);border-bottom:0.5px solid var(--purple-200)">Instagramとの相性・理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-900);font-weight:600">①治療の流れ・基礎知識</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);text-align:center;color:var(--purple-800);font-weight:600">★★★★★</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-600)">図解・フロー図で保存率大。開設初期の最優先カテゴリ</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-900);font-weight:600">②不安・疑問の解消</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);text-align:center;color:var(--purple-800);font-weight:600">★★★★★</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-600)">共感→保存が同時発生。コメント・DM誘発に直結</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-900);font-weight:600">③費用・制度・保険</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);text-align:center;color:var(--purple-800);font-weight:600">★★★★</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-600)">「後で見返したい」保存率高。大分市の助成金情報が差別化に</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-900);font-weight:600">④仕事・生活との両立</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);text-align:center;color:var(--purple-800);font-weight:600">★★★★</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-600)">「夫に送りたい」DM誘発◎。大分の働く女性への地域特化が強み</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-900);font-weight:600">⑤院内紹介・スタッフ紹介</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);text-align:center;color:var(--purple-800);font-weight:600">★★★</td>
+            <td style="padding:6px 10px;border-bottom:0.5px solid var(--purple-200);color:var(--gray-600)">受診を後押しする効果大。西田先生の一言で信頼性が上がる</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 10px;color:var(--gray-600)">⑥妊活・食事・生活習慣</td>
+            <td style="padding:6px 10px;text-align:center;color:var(--purple-600)">★★★★</td>
+            <td style="padding:6px 10px;color:var(--gray-400)">ネタ切れしにくい。専門家監修として発信でき負担小</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 下段：リスク + 将来方針 -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div style="background:var(--coral-50);border:0.5px solid #F0997B;border-radius:6px;padding:8px 10px;font-size:11px;color:var(--coral-600);line-height:1.6">
+      <strong style="color:var(--coral-800)">目的不明確リスク：</strong>テーマ散漫 → 頻度低下 → 放置アカウント化 → 信頼マイナス
+    </div>
+    <div style="background:var(--gray-50);border:0.5px solid var(--border-md);border-radius:6px;padding:8px 10px;font-size:11px;color:var(--gray-600);line-height:1.6">
+      <strong style="color:var(--gray-900)">第二アカウント（採用等）：</strong>不妊治療アカウントが軌道に乗った後、運用体制・予算配分を確認してから判断。
+    </div>
+  </div>
+</div>
+
+<!-- ④ 紹介元への配慮 -->
+<div style="border:0.5px solid #F0997B;border-radius:10px;padding:12px 14px;margin-bottom:14px;background:var(--coral-50)">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:0.5px solid #F0997B">
+    <span style="background:var(--coral-600);color:#fff;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:600">④ 方針確認</span>
+    <span style="font-size:13px;font-weight:600;color:var(--coral-800)">紹介元への配慮度合い</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div style="background:#fff;border:0.5px solid #F0997B;border-radius:8px;padding:10px 12px">
+      <div style="font-size:11px;font-weight:600;color:var(--coral-800);margin-bottom:5px">リスク</div>
+      <div style="font-size:11px;color:var(--coral-600);line-height:1.6">一般不妊治療の開始は紹介元（セントルカ・大川）との競合を生む可能性がある。体外受精への踏み込みはさらに大きなハレーションのリスクあり。</div>
+    </div>
+    <div style="background:#fff;border:0.5px solid #F0997B;border-radius:8px;padding:10px 12px">
+      <div style="font-size:11px;font-weight:600;color:var(--coral-800);margin-bottom:5px">先生の見解・方針</div>
+      <div style="font-size:11px;color:var(--coral-600);line-height:1.6">「それぐらいの気概がないとだめ」。<strong style="color:var(--coral-800)">一般不妊治療開始はハレーション覚悟で進む</strong>方針。体外受精への踏み込みは段階的に判断する。</div>
+    </div>
+  </div>
+</div>
+
+
+<hr class="page-break">
+
+<!-- ===== APPENDIX A: ウロギネ B ===== -->
+<div class="sec" style="color:#085041;border-color:#9FE1CB">Appendix A — ウロギネ（ペルソナB）</div>
+
+<!-- 集患フロー -->
+<div style="border:1.5px solid #1D9E75;border-radius:10px;overflow:hidden;margin-bottom:12px">
+  <div style="background:#0F6E56;color:#E1F5EE;padding:8px 14px;font-size:11px;font-weight:600;letter-spacing:.05em">集患フロー</div>
+  <div style="padding:16px;background:#F4FCF8">
+    <div style="display:flex;align-items:flex-start;gap:8px;flex-wrap:nowrap">
+
+      <div style="background:#fff;border:1px solid #9FE1CB;border-radius:8px;padding:10px 12px;text-align:center;min-width:110px;flex-shrink:0">
+        <div style="font-size:12px;font-weight:600;color:#085041">Google広告</div>
+        <div style="font-size:10px;color:#0F6E56;margin-top:4px">「尿もれ 治療 大分」<br>顕在層を直接獲得</div>
+      </div>
+
+      <div style="color:#888;font-size:20px;padding-top:12px;flex-shrink:0">→</div>
+
+      <div style="background:#fff;border:1px solid #9FE1CB;border-radius:8px;padding:10px 12px;text-align:center;min-width:110px;flex-shrink:0">
+        <div style="font-size:12px;font-weight:600;color:#085041">HP・問い合わせ</div>
+        <div style="font-size:10px;color:#0F6E56;margin-top:4px">既に問い合わせ実績あり<br>顕在需要を確認済み</div>
+      </div>
+
+      <div style="color:#888;font-size:20px;padding-top:12px;flex-shrink:0">→</div>
+
+      <div style="background:#fff;border:1px solid #9FE1CB;border-radius:8px;padding:10px 12px;text-align:center;min-width:90px;flex-shrink:0">
+        <div style="font-size:12px;font-weight:600;color:#085041">初診</div>
+        <div style="font-size:10px;color:#0F6E56;margin-top:4px">症状確認<br>重症度判定</div>
+      </div>
+
+      <div style="color:#888;font-size:20px;padding-top:12px;flex-shrink:0">→</div>
+
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+        <div style="background:#fff;border:1px solid #9FE1CB;border-radius:8px;padding:10px 12px">
+          <div style="font-size:11px;font-weight:600;color:#085041;margin-bottom:2px">骨盤底リハビリ・ペッサリー管理</div>
+          <div style="font-size:10px;color:#0F6E56">軽〜中度：継続外来として定着</div>
+        </div>
+        <div style="background:#E1F5EE;border:2px solid #0F6E56;border-radius:8px;padding:10px 12px">
+          <div style="font-size:11px;font-weight:600;color:#085041;margin-bottom:2px">手術（重度・保存療法が無効な場合）</div>
+          <div style="font-size:10px;color:#0F6E56"><strong>大分市で当院のみ対応</strong>　← 競合なし</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<hr class="page-break">
+
+<!-- ===== APPENDIX B: 不妊治療 D ===== -->
+<div class="sec" style="color:#633806;border-color:#FAC775">Appendix B — 不妊治療（ペルソナD）</div>
+
+<!-- 集患フロー -->
+<div style="border:1.5px solid #BA7517;border-radius:10px;overflow:hidden;margin-bottom:12px">
+  <div style="background:#854F0B;color:#FAEEDA;padding:8px 14px;font-size:11px;font-weight:600;letter-spacing:.05em">集患フロー（SNS → 来院 → 治療/手術）</div>
+  <div style="padding:16px;background:#FEFAF3">
+
+    <!-- 上段: SNS→来院→検査 -->
+    <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;flex-wrap:nowrap">
+      <div style="background:#fff;border:1px solid #FAC775;border-radius:8px;padding:10px 12px;text-align:center;min-width:110px;flex-shrink:0">
+        <div style="font-size:12px;font-weight:600;color:#633806">SNS（Instagram）</div>
+        <div style="font-size:10px;color:#854F0B;margin-top:4px">12月〜広報開始<br>潜在層への認知獲得</div>
+      </div>
+      <div style="color:#888;font-size:20px;padding-top:12px;flex-shrink:0">→</div>
+      <div style="background:#fff;border:1px solid #FAC775;border-radius:8px;padding:10px 12px;text-align:center;min-width:110px;flex-shrink:0">
+        <div style="font-size:12px;font-weight:600;color:#633806">来院・初診</div>
+        <div style="font-size:10px;color:#854F0B;margin-top:4px">1月〜治療開始<br>妊活相談・不妊検査</div>
+      </div>
+      <div style="color:#888;font-size:20px;padding-top:12px;flex-shrink:0">→</div>
+      <div style="border:1px solid #FAC775;border-radius:8px;overflow:hidden;flex:1">
+        <div style="background:#fff;padding:10px 12px;text-align:center">
+          <div style="font-size:12px;font-weight:600;color:#633806">検査・診断</div>
+          <div style="font-size:10px;color:#854F0B;margin-top:3px">原因特定</div>
+        </div>
+        <div style="background:#FAEEDA;border-top:1px dashed #FAC775;padding:5px 10px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:10px;font-weight:600;color:#0F6E56">↙ 疾患なし　約50%</span>
+          <span style="font-size:10px;font-weight:600;color:#854F0B">疾患あり　約50% ↘</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:13px;color:#BA7517;margin:4px 0 6px;letter-spacing:.1em">↙　　　　　　　　　　　　　　　　　↘</div>
+
+    <!-- 分岐 -->
+    <div style="display:flex;gap:10px">
+      <div style="flex:1;background:#fff;border:1px solid #9FE1CB;border-radius:8px;padding:10px 12px">
+        <div style="font-size:11px;font-weight:600;color:#085041;margin-bottom:4px">疾患なし（約50%）</div>
+        <div style="font-size:10px;color:#0F6E56;line-height:1.6">一般不妊治療を継続<br>タイミング法・AIH・排卵誘発など</div>
+        <div style="margin-top:6px;font-size:10px;color:#0F6E56;background:#E1F5EE;border-radius:4px;padding:4px 8px">他院より広い院内対応で継続ケア</div>
+      </div>
+
+      <div style="flex:1;background:#FAEEDA;border:2px solid #BA7517;border-radius:8px;padding:10px 12px">
+        <div style="font-size:11px;font-weight:600;color:#633806;margin-bottom:4px">婦人科疾患発見（約50%）</div>
+        <div style="font-size:10px;color:#854F0B;line-height:1.6">内膜症・筋腫・ポリープ等<br>他院：当院へ紹介 → 治療中断リスク</div>
+        <div style="margin-top:6px;font-size:10px;color:#085041;background:#E1F5EE;border-radius:4px;padding:4px 8px"><strong>当院：院内で即手術 → 不妊治療継続</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 不妊治療 競合テーブル -->
+<div class="mtitle" style="margin-bottom:8px">競合状況</div>
+<table class="mx" style="margin-bottom:10px">
+  <thead>
+    <tr><th style="width:140px">フェーズ</th><th>大分中村病院</th><th>セントルカ（大分）</th><th>大川産婦人科</th><th>府内レディース</th><th>セントマザー（北九州）</th></tr>
+  </thead>
+  <tbody>
+    <tr class="sec-row"><td colspan="6">── 入口・認知 ──</td></tr>
+    <tr>
+      <td class="ph">気づき支援<br><small>SNS・情報発信</small></td>
+      <td><span class="pill pp">12月〜開始</span><div class="sn">不妊治療メイン</div></td>
+      <td><span class="pill py">部分のみ</span></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill py">部分のみ</span></td>
+      <td><span class="pill pr">未対応</span></td>
+    </tr>
+    <tr class="sec-row"><td colspan="6">── 一般不妊治療 ──</td></tr>
+    <tr>
+      <td class="ph">一般不妊治療<br><small>タイミング・AIH</small></td>
+      <td><span class="pill pp">1月〜開始</span><div class="sn" style="color:#534AB7">院内対応範囲で差別化</div></td>
+      <td><span class="pill pg">対応あり</span></td>
+      <td><span class="pill pg">対応あり</span></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill pg">対応あり</span></td>
+    </tr>
+    <tr>
+      <td class="ph">体外受精・顕微授精<br><small>ART</small></td>
+      <td><span class="pill pa">検討予定</span></td>
+      <td><span class="pill pg">対応あり</span><div class="sn">大分唯一の強者</div></td>
+      <td><span class="pill pg">対応あり</span></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill pg">対応あり</span></td>
+    </tr>
+    <tr class="sec-row"><td colspan="6">── 先進医療 ──</td></tr>
+    <tr>
+      <td class="ph">PGT-A<br><small>着床前診断</small></td>
+      <td><div class="sn" style="color:#534AB7">2028年〜（予定）</div></td>
+      <td><span class="pill pg">対応あり</span></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill pg">対応あり</span></td>
+    </tr>
+    <tr>
+      <td class="ph">卵子提供<br><small>海外連携</small></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill pr">未対応</span></td>
+      <td><span class="pill pg">対応あり</span><div class="sn">大分流出の原因</div></td>
+    </tr>
+  </tbody>
+</table>
+<div class="insight" style="margin-bottom:0">
+  <p><strong>セントマザー産婦人科（北九州）について：</strong>院長・田中温氏が率いる不妊治療専門クリニック。卵子提供・ROSI・PGT-A等の国内唯一レベルの先進医療を提供。大分から体外受精・先進医療を求めて流出している患者の主な行き先。</p>
+  <p><strong>当院の戦略的示唆：</strong>セントマザーとは直接競合しない（領域が異なる）。「一般不妊治療なら大分で完結できる」という位置づけを確立することが重要。</p>
+</div>
+
+<hr class="page-break">
+
+<!-- ===== APPENDIX C: ポジショニング（共通） ===== -->
+<div class="mtitle">Appendix C — ポジショニング（全体）</div>
+<div class="scatter-wrap">
+  <div class="sy-axis"><div class="sy-t">高</div><div class="sy-line"></div><div class="sy-b">低</div></div>
+  <div class="plot">
+    <div style="position:absolute;top:0;left:50%;width:1px;height:100%;background:rgba(44,44,42,.15)"></div>
+    <div style="position:absolute;top:50%;left:0;width:100%;height:1px;background:rgba(44,44,42,.15)"></div>
+    <div class="ql" style="top:0;left:2px;color:#0F6E56">専門性高・収益低</div>
+    <div class="ql" style="top:0;right:2px;color:#0F6E56;text-align:right">専門性高・収益高 ★</div>
+    <div class="ql" style="bottom:0;left:2px">専門性低・収益低</div>
+    <div class="ql" style="bottom:0;right:2px;text-align:right">専門性低・収益高</div>
+    <div class="chip cn-o" style="left:88%;top:6%"><div class="chip-t">セントマザー産婦人科</div><div class="chip-s">北九州・卵子提供・ROSI・PGT-A</div><div><span class="chip-tag ctag-o">大分からの流出先</span></div></div>
+    <div class="chip cn-s" style="left:74%;top:20%"><div class="chip-t">当院　手術</div><div class="chip-s">子宮鏡・腹腔鏡</div><div><span class="chip-tag ctag-s">守るべき城</span></div></div>
+    <div class="chip cn-o" style="left:64%;top:36%"><div class="chip-t">セントルカ</div><div class="chip-s">体外受精・ART</div><div><span class="chip-tag ctag-o">競合注意</span></div></div>
+    <div class="chip cn-u" style="left:16%;top:20%"><div class="chip-t">当院　ウロギネB</div><div class="chip-s">骨盤底リハビリ</div><div><span class="chip-tag ctag-u">Google広告継続</span></div></div>
+    <div class="chip cn-inf" style="left:54%;top:52%"><div class="chip-t">当院　一般不妊（D）</div><div class="chip-s">1月〜開始・SNS12月〜</div><div><span class="chip-tag ctag-inf">院内対応の幅で差別化</span></div></div>
+    <div class="chip cn-o" style="left:42%;top:70%"><div class="chip-t">大川産婦人科</div><div class="chip-s">一般不妊・産科</div><div><span class="chip-tag ctag-o">紹介元</span></div></div>
+    <div class="chip cn-o" style="left:24%;top:80%"><div class="chip-t">府内レディース</div><div class="chip-s">婦人科全般</div><div><span class="chip-tag ctag-o">紹介元</span></div></div>
+  </div>
+  <div></div>
+  <div class="sx-axis"><div class="sx-l">低</div><div class="sx-line"></div><div class="sx-r">高</div></div>
+</div>
+<div class="scatter-legend">
+  <div class="leg"><div class="ld" style="background:#085041"></div>当院（手術・守るべき城）</div>
+  <div class="leg"><div class="ld" style="background:#E1F5EE;border:2px dashed #1D9E75"></div>当院（ウロギネB・Google広告）</div>
+  <div class="leg"><div class="ld" style="background:#EEEDFE;border:2px dashed #534AB7"></div>当院（一般不妊D・SNS12月〜）</div>
+  <div class="leg"><div class="ld" style="background:#F1EFE8;border:1px solid #D3D1C7"></div>他院・紹介元</div>
+</div>
+
+</body>
+</html>
